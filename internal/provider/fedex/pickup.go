@@ -94,7 +94,7 @@ func mapFedexLocationType(locType string) (domain.LocationType, error) {
 	switch locType {
 	case client.FedexLocTypeStation:
 		return domain.LOCATION_TYPE_LOCKER, nil
-	case client.FedexLocTypeauthorized:
+	case client.FedexLocTypeLocker:
 		return domain.LOCATION_TYPE_SERVICE_POINT, nil
 	}
 

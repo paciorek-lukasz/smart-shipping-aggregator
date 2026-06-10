@@ -57,54 +57,11 @@ func (c *Client) simulateApiCall(ctx context.Context, req *http.Request, deliver
 		})
 	} else {
 		respBytes, err = json.Marshal(&DpdPickupApiResponse{
-			Earliest: "2026-04-10T09:00:00Z",
-			Latest:   "2026-04-12T19:00:00Z",
-			Price:    799,
-			Currency: "PLN",
-			Locations: []*DpdLocation{
-				{
-					Id:          "DPD-PS-001",
-					Name:        "DPD Parcel Shop",
-					City:        "Kraków",
-					PostalCode:  "30-001",
-					Country:     "PL",
-					Latitude:    "50.0647",
-					Longitude:   "19.9450",
-					AddressLine: "ul. Floriańska 10",
-					Type:        "packageshop",
-					OpenTimes: []*DpdOpenTimes{
-						{DayOfWeek: "MONDAY", Opens: "07:00", Closes: "21:00"},
-						{DayOfWeek: "TUESDAY", Opens: "07:00", Closes: "21:00"},
-						{DayOfWeek: "WEDNESDAY", Opens: "07:00", Closes: "21:00"},
-						{DayOfWeek: "THURSDAY", Opens: "07:00", Closes: "21:00"},
-						{DayOfWeek: "FRIDAY", Opens: "07:00", Closes: "21:00"},
-						{DayOfWeek: "SATURDAY", Opens: "08:00", Closes: "18:00"},
-						{DayOfWeek: "SUNDAY", Opens: "", Closes: ""},
-					},
-					IsAvailable: true,
-				},
-				{
-					Id:          "DPD-PS-002",
-					Name:        "DPD Parcel Shop",
-					City:        "Kraków",
-					PostalCode:  "30-002",
-					Country:     "PL",
-					Latitude:    "50.0647",
-					Longitude:   "19.9450",
-					AddressLine: "ul. Floriańska 12",
-					Type:        "packageshop",
-					OpenTimes: []*DpdOpenTimes{
-						{DayOfWeek: "MONDAY", Opens: "07:00", Closes: "21:00"},
-						{DayOfWeek: "TUESDAY", Opens: "07:00", Closes: "21:00"},
-						{DayOfWeek: "WEDNESDAY", Opens: "07:00", Closes: "21:00"},
-						{DayOfWeek: "THURSDAY", Opens: "07:00", Closes: "21:00"},
-						{DayOfWeek: "FRIDAY", Opens: "07:00", Closes: "21:00"},
-						{DayOfWeek: "SATURDAY", Opens: "08:00", Closes: "18:00"},
-						{DayOfWeek: "SUNDAY", Opens: "", Closes: ""},
-					},
-					IsAvailable: true,
-				},
-			},
+			Earliest:  "2026-04-10T09:00:00Z",
+			Latest:    "2026-04-12T19:00:00Z",
+			Price:     799,
+			Currency:  "PLN",
+			Locations: mockLocations(rand.Intn(10)),
 		})
 	}
 	if err != nil {

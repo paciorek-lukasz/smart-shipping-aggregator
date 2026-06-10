@@ -62,8 +62,8 @@ type FedexDropPoint struct {
 }
 
 const (
-	FedexLocTypeStation    = "station"
-	FedexLocTypeauthorized = "authorized"
+	FedexLocTypeStation = "station"
+	FedexLocTypeLocker  = "locker"
 )
 
 type OperationWindow struct {

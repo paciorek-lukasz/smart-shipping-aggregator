@@ -94,8 +94,6 @@ func mapInpostStatus(status string) (domain.LocationType, error) {
 	switch status {
 	case client.InpostStatusActive:
 		return domain.LOCATION_TYPE_LOCKER, nil
-	case client.InpostStatusInactive:
-		return domain.LOCATION_TYPE_SERVICE_POINT, nil
 	}
 
 	return 0, errors.New("no matching status")
