@@ -12,7 +12,7 @@ type DeliveryPromise struct {
 }
 
 func CalculateDeliveryPromise() DeliveryPromise {
-	daysToAdd := rand.Intn(4) + 1
+	daysToAdd := rand.Intn(3) + 1
 
 	var earliest, latest string
 	earliest = time.Now().AddDate(0, 0, daysToAdd).Format("2006-01-02")
