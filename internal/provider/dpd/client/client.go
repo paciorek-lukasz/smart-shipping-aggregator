@@ -11,6 +11,7 @@ import (
 
 	"github.com/paciorek-lukasz/smart-shipping-aggregator/internal/domain"
 	"github.com/paciorek-lukasz/smart-shipping-aggregator/internal/resilience"
+	"github.com/paciorek-lukasz/smart-shipping-aggregator/internal/utils"
 )
 
 type Client struct {
@@ -46,19 +47,21 @@ func (c *Client) simulateApiCall(ctx context.Context, req *http.Request, deliver
 		return []byte{}, errors.New("internal server error (500)")
 	}
 
+	deliveryPromise := utils.CalculateDeliveryPromise()
+
 	var respBytes []byte
 	var err error
 	if deliveryType == domain.DELIVERY_TYPE_HOME_DELIVERY {
 		respBytes, err = json.Marshal(&DpdHomeApiResponse{
-			Earliest: "2026-04-11T08:00:00Z",
-			Latest:   "2026-04-13T17:00:00Z",
+			Earliest: deliveryPromise.Earliest,
+			Latest:   deliveryPromise.Latest,
 			Price:    1099,
 			Currency: "PLN",
 		})
 	} else {
 		respBytes, err = json.Marshal(&DpdPickupApiResponse{
-			Earliest:  "2026-04-10T09:00:00Z",
-			Latest:    "2026-04-12T19:00:00Z",
+			Earliest:  deliveryPromise.Earliest,
+			Latest:    deliveryPromise.Latest,
 			Price:     799,
 			Currency:  "PLN",
 			Locations: mockLocations(rand.Intn(10)),
