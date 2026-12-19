@@ -66,8 +66,8 @@ func main() {
 	mux.HandleFunc("/api/quotes", httpServer.GetQuotes)
 
 	go func() {
-		log.Printf("HTTP server listening on :8080")
-		if err := http.ListenAndServe(":8080", mux); err != nil {
+		log.Printf("HTTP server listening on :8090")
+		if err := http.ListenAndServe(":8090", mux); err != nil {
 			log.Fatalf("failed to serve HTTP: %v", err)
 		}
 	}()
