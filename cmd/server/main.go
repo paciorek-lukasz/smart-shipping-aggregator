@@ -52,6 +52,7 @@ func main() {
 
 	s := grpc.NewServer()
 	reflection.Register(s)
+	healthServer := rpc.RegisterHealth(s)
 	pb.RegisterShippingServiceServer(s, grpcHandler)
 
 	go func() {
@@ -64,6 +65,7 @@ func main() {
 	httpServer := ihttp.NewHttpServer(aggSvc)
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/quotes", httpServer.GetQuotes)
+	ihttp.RegisterHealthRoutes(mux)
 
 	go func() {
 		log.Printf("HTTP server listening on :8090")
@@ -82,6 +84,7 @@ func main() {
 	log.Println("HTTP server stopped")
 
 	log.Println("Shutting down gRPC server gracefully...")
+	healthServer.Shutdown() // report NOT_SERVING while in-flight calls finish
 	s.GracefulStop()
 	log.Println("Server stopped")
 }
