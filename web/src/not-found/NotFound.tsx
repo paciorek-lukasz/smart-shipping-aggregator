@@ -15,7 +15,7 @@ export function NotFound() {
       <p className="not-found-lead">
         I checked memory, cache, and under the couch. <code>NullPointerException</code> says it hasn't seen it either.
       </p>
-      <blockquote className="not-found-joke">{joke}</blockquote>
+      <blockquote className="not-found-joke" aria-live="polite">{joke}</blockquote>
       <div className="actions not-found-actions">
         <a className="button" href="/">
           ← Back to the app

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { buildQuotesRequest, type DeliveryType, type QuoteOption } from '../api/quotes'
+import { buildQuotesRequest, DELIVERY_TYPE_LABELS, type DeliveryType, type QuoteOption } from '../api/quotes'
 import { capitalise, formatDeliveryWindow, formatPrice } from '../format'
 import { countryName, type Party } from '../domain/party'
 import type { Step } from '../domain/wizard'
@@ -32,7 +32,7 @@ export function SummaryStep({ sender, recipient, deliveryType, onEdit, onRestart
         <PartySummary title="Recipient" party={recipient} onEdit={() => onEdit('recipient')} />
       </div>
 
-      <div aria-live="polite">
+      <div>
         {state.status === 'loading' && (
           <p className="status" role="status">
             <span className="spinner" aria-hidden="true" /> Loading quotes…
@@ -109,7 +109,7 @@ function QuoteList({ options, fallbackCountry }: { options: QuoteOption[]; fallb
                 <span className="quote-carrier">{capitalise(option.carrier_product)}</span>
                 <span className="quote-price">{formatPrice(option.price, option.currency)}</span>
                 <span className="quote-details">
-                  {option.delivery_type === 'DELIVERY_TYPE_HOME_DELIVERY' ? 'Home delivery' : 'Pickup point'}
+                  {DELIVERY_TYPE_LABELS[option.delivery_type]}
                   {window && ` · ${window}`}
                 </span>
               </label>

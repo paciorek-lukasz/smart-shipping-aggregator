@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { DeliveryType } from '../api/quotes'
+import { DELIVERY_TYPE_LABELS, type DeliveryType } from '../api/quotes'
 import { HomeIcon, LockerIcon } from './Icons'
 
 interface Props {
@@ -11,13 +11,13 @@ interface Props {
 const OPTIONS: { value: DeliveryType; title: string; description: string; icon: ReactNode }[] = [
   {
     value: 'DELIVERY_TYPE_HOME_DELIVERY',
-    title: 'Home delivery',
+    title: DELIVERY_TYPE_LABELS.DELIVERY_TYPE_HOME_DELIVERY,
     description: 'The courier brings the parcel to the recipient’s address.',
     icon: <HomeIcon />,
   },
   {
     value: 'DELIVERY_TYPE_PICKUP',
-    title: 'Pickup point',
+    title: DELIVERY_TYPE_LABELS.DELIVERY_TYPE_PICKUP,
     description: 'The recipient collects the parcel from a locker or service point.',
     icon: <LockerIcon />,
   },

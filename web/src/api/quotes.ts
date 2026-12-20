@@ -2,6 +2,11 @@ import type { Party } from '../domain/party'
 
 export type DeliveryType = 'DELIVERY_TYPE_HOME_DELIVERY' | 'DELIVERY_TYPE_PICKUP'
 
+export const DELIVERY_TYPE_LABELS: Record<DeliveryType, string> = {
+  DELIVERY_TYPE_HOME_DELIVERY: 'Home delivery',
+  DELIVERY_TYPE_PICKUP: 'Pickup point',
+}
+
 interface ApiAddress {
   address: string
   postal_code: string

@@ -20,11 +20,7 @@ export function PickupDialog({ points, selectedIndex, fallbackCountry, onSelect,
     if (dialog === null || dialog.open) {
       return
     }
-    if (typeof dialog.showModal === 'function') {
-      dialog.showModal()
-    } else {
-      dialog.setAttribute('open', '')
-    }
+    dialog.showModal()
   }, [])
 
   const point = points[highlighted]

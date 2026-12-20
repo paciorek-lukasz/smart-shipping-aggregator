@@ -25,7 +25,7 @@ export function PartyStep({ title, idPrefix, initial, submitLabel, onSubmit, onB
   const [errors, setErrors] = useState<PartyErrors>({})
   const formRef = useRef<HTMLFormElement>(null)
 
-  function update(field: PartyField, value: string) {
+  function setField(field: PartyField, value: string) {
     setParty((current) => ({ ...current, [field]: value }))
     if (errors[field] !== undefined) {
       setErrors((current) => ({ ...current, [field]: undefined }))
@@ -34,9 +34,9 @@ export function PartyStep({ title, idPrefix, initial, submitLabel, onSubmit, onB
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault()
-    const found = validateParty(party)
-    setErrors(found)
-    const firstInvalid = FIELD_ORDER.find((field) => found[field] !== undefined)
+    const validationErrors = validateParty(party)
+    setErrors(validationErrors)
+    const firstInvalid = FIELD_ORDER.find((field) => validationErrors[field] !== undefined)
     if (firstInvalid === undefined) {
       onSubmit(party)
       return
@@ -44,9 +44,9 @@ export function PartyStep({ title, idPrefix, initial, submitLabel, onSubmit, onB
     formRef.current?.querySelector<HTMLElement>(`#${idPrefix}-${firstInvalid}`)?.focus()
   }
 
-  function renderField(name: PartyField, label: string, options: FieldOptions) {
-    const id = `${idPrefix}-${name}`
-    const error = errors[name]
+  function renderField(field: PartyField, label: string, options: FieldOptions) {
+    const id = `${idPrefix}-${field}`
+    const error = errors[field]
     const describedBy = [options.hint ? `${id}-hint` : undefined, error ? `${id}-error` : undefined]
       .filter(Boolean)
       .join(' ')
@@ -57,11 +57,11 @@ export function PartyStep({ title, idPrefix, initial, submitLabel, onSubmit, onB
           id={id}
           name={id}
           type={options.type ?? 'text'}
-          value={party[name]}
+          value={party[field]}
           autoComplete={`section-${idPrefix} ${options.autoComplete}`}
           aria-invalid={error !== undefined}
           aria-describedby={describedBy || undefined}
-          onChange={(event) => update(name, event.target.value)}
+          onChange={(event) => setField(field, event.target.value)}
         />
         {options.hint && (
           <p id={`${id}-hint`} className="hint">
@@ -98,7 +98,8 @@ export function PartyStep({ title, idPrefix, initial, submitLabel, onSubmit, onB
               value={party.country}
               autoComplete={`section-${idPrefix} country`}
               aria-invalid={errors.country !== undefined}
-              onChange={(event) => update('country', event.target.value)}
+              aria-describedby={errors.country ? `${countryId}-error` : undefined}
+              onChange={(event) => setField('country', event.target.value)}
             >
               {COUNTRIES.map((country) => (
                 <option key={country.code} value={country.code}>
@@ -106,7 +107,11 @@ export function PartyStep({ title, idPrefix, initial, submitLabel, onSubmit, onB
                 </option>
               ))}
             </select>
-            {errors.country && <p className="error-text">{errors.country}</p>}
+            {errors.country && (
+              <p id={`${countryId}-error`} className="error-text">
+                {errors.country}
+              </p>
+            )}
           </div>
           {renderField('phone', 'Phone', {
             type: 'tel',
