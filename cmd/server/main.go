@@ -45,7 +45,7 @@ func main() {
 
 	grpcHandler := rpc.NewGrpcServer(aggSvc)
 
-	lis, err := net.Listen("tcp", ":50051")
+	lis, err := net.Listen("tcp", cfg.GrpcAddr)
 	if err != nil {
 		log.Fatalf("failed to listen: %v", err)
 	}
@@ -68,8 +68,8 @@ func main() {
 	ihttp.RegisterHealthRoutes(mux)
 
 	go func() {
-		log.Printf("HTTP server listening on :8090")
-		if err := http.ListenAndServe(":8090", mux); err != nil {
+		log.Printf("HTTP server listening on %s", cfg.HttpAddr)
+		if err := http.ListenAndServe(cfg.HttpAddr, mux); err != nil {
 			log.Fatalf("failed to serve HTTP: %v", err)
 		}
 	}()

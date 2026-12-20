@@ -4,7 +4,7 @@ gRPC server aggregating shipping quotes from multiple carriers simultaneously.
 
 ## Functionality
 
-Server listens on port `50051` and provides `GetQuotes` method which:
+Server listens on port `50055` (gRPC; `GRPC_ADDR`) and `8090` (HTTP and health checks; `HTTP_ADDR`) and provides `GetQuotes` method which:
 1. Accepts quote request (sender address, recipient address, package)
 2. Queries all configured providers in parallel
 3. Returns list of offers from various carriers
@@ -108,7 +108,7 @@ Environment variables (`.env` file in `cmd/server/`):
 go run cmd/server/main.go
 ```
 
-Server starts on `localhost:50051`.
+Server starts on `localhost:50055` (gRPC) and `localhost:8090` (HTTP). Change them with `GRPC_ADDR` and `HTTP_ADDR` in `cmd/server/.env`; the default is not 50051, because the catalog of Board Game Picker uses it.
 
 ## API
 
@@ -200,8 +200,8 @@ make test        # Run tests
 Server supports gRPC Reflection - can be used with grpcurl:
 
 ```bash
-grpcurl -plaintext localhost:50051 list
-grpcurl -plaintext -d '{"sender": {...}}' localhost:50051 smartshippingaggregator.ShippingService/GetQuotes
+grpcurl -plaintext localhost:50055 list
+grpcurl -plaintext -d '{"sender": {...}}' localhost:50055 smartshippingaggregator.ShippingService/GetQuotes
 ```
 
 Or in Postman (with gRPC Reflection enabled).

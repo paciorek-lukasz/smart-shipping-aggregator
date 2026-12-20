@@ -31,4 +31,9 @@ type EnvConfig struct {
 
 	CircuitBreakerTreshold int           `envconfig:"CB_THRESHOLD"`
 	CircuitBreakerCooldown time.Duration `envconfig:"CB_COOLDOWN"`
+
+	// The default gRPC port is not 50051, which the catalog of Board Game Picker uses, so both
+	// run on one machine.
+	GrpcAddr string `envconfig:"GRPC_ADDR" default:":50055"`
+	HttpAddr string `envconfig:"HTTP_ADDR" default:":8090"`
 }
