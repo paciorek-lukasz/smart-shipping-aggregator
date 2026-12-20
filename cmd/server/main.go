@@ -8,7 +8,6 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/joho/godotenv"
 	"github.com/kelseyhightower/envconfig"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
@@ -26,7 +25,7 @@ const (
 )
 
 func main() {
-	if err := godotenv.Load("cmd/server/.env"); err != nil {
+	if err := config.LoadEnvFile("cmd/server/.env"); err != nil {
 		log.Fatalf("failed to load env config: %v", err)
 	}
 
