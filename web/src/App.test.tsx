@@ -69,6 +69,19 @@ function lastRequestBody() {
   return JSON.parse(call[1].body as string)
 }
 
+describe('unknown addresses', () => {
+  it('show the 404 page instead of the wizard', () => {
+    render(<App pathname="/does-not-exist" />)
+    expect(screen.getByRole('heading', { name: "This page isn't here" })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'How should the parcel be delivered?' })).not.toBeInTheDocument()
+  })
+
+  it('still show the wizard on the home address', () => {
+    render(<App pathname="/" />)
+    expect(screen.getByRole('heading', { name: 'How should the parcel be delivered?' })).toBeInTheDocument()
+  })
+})
+
 describe('the shipping wizard', () => {
   it('starts on the delivery step with later steps locked', () => {
     render(<App />)
