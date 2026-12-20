@@ -3,19 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="stylesheet" href="/src/styles.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>application-smart-shipping-aggregator</title>
-    <style>
-      body, #root {
-        margin: 0;
-        width: 100vw;
-        height: 100vh;
-      }
-    </style>
+    <meta name="description" content="Compare parcel delivery quotes from several carriers in one place." />
+    <title>Smart Shipping Aggregator</title>
+    <script>
+      // Applies a saved theme before the first paint so the page does not flash the wrong colours.
+      try {
+        var saved = localStorage.getItem('theme')
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved
+        }
+      } catch (error) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/app/index.tsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
