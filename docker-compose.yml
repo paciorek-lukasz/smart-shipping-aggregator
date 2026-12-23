@@ -1,0 +1,22 @@
+# Local run of the whole app: the API and the web page, which forwards /api/ to the API.
+# Use `make start` / `make stop`. (The VPS stack with Caddy lives in website-dashboard/deploy.)
+name: smart-shipping-aggregator
+
+services:
+  api:
+    build: .
+    # placeholder values for the demo; carriers are mocked
+    env_file: cmd/server/.env
+    ports:
+      - "127.0.0.1:8090:8090"   # HTTP (quotes, /healthz, /readyz)
+      - "127.0.0.1:50055:50055" # gRPC
+
+  web:
+    build: web
+    environment:
+      API_UPSTREAM: api:8090
+    ports:
+      - "127.0.0.1:5173:8080"
+    depends_on:
+      api:
+        condition: service_healthy

@@ -1,0 +1,25 @@
+# One address for the page and the API: Traefik sends everything to the web Service, whose nginx
+# forwards /api/ to the API. The certificate is requested by cert-manager (ClusterIssuer "letsencrypt").
+# SHIPPING_HOST is replaced by `make k8s-vps-apply HOST=...`.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts: [SHIPPING_HOST]
+      secretName: shipping-tls
+  rules:
+    - host: SHIPPING_HOST
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web
+                port:
+                  name: http

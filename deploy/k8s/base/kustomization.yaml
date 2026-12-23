@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# The API and the page (nginx with the built files, forwarding /api/ to the API). No Ingress and no
+# Secret here: how the app is exposed and where the carrier settings come from belong to the overlay.
+# The Secret "shipping-config" must exist (see the overlays).
+resources:
+  - api.yaml
+  - web.yaml
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: smart-shipping-aggregator
+
+# Overlays pick the real images; these names are placeholders.
+images:
+  - name: api
+    newName: api
+  - name: web
+    newName: web

@@ -104,9 +104,27 @@ Environment variables (`.env` file in `cmd/server/`):
 
 ## Running
 
+Everything with one command (needs Docker): the API and the web page, which forwards `/api/` to the API.
+
 ```bash
-go run cmd/server/main.go
+make start     # page on http://localhost:5173, API on http://localhost:8090, gRPC on localhost:50055
+make stop      # stop and remove the containers
+make status    # state of the containers
+make logs      # follow the output
 ```
+
+It uses the placeholder settings in `cmd/server/.env` (the carriers are mocked).
+
+Or run the pieces yourself, without Docker:
+
+```bash
+go run ./cmd/server                       # the API, from the repository root
+cd web && npm install && npm run dev      # the page with hot reload on http://localhost:5173
+```
+
+In development Vite forwards `/api` to `http://localhost:8090`. See [web/README.md](web/README.md).
+
+On Kubernetes: `make k8s-up` and `make k8s-forward` deploy to a local cluster; the server setup (k3s, Traefik, HTTPS) is in [deploy/k8s/vps/README.md](deploy/k8s/vps/README.md).
 
 Server starts on `localhost:50055` (gRPC) and `localhost:8090` (HTTP). Change them with `GRPC_ADDR` and `HTTP_ADDR` in `cmd/server/.env`; the default is not 50051, because the catalog of Board Game Picker uses it.
 
@@ -188,11 +206,18 @@ message Option {
 ### Makefile
 
 ```bash
-make install-deps  # Install dependencies
+make start         # Run the API and the web page in Docker
+make stop          # Stop them
+make status        # Show the containers
+make logs          # Follow the output
+make web-dev       # Frontend with hot reload (stop "make start" first)
+make k8s-up        # Deploy to a local Kubernetes cluster (then make k8s-forward, make k8s-down)
+make k8s-publish   # Push the images to ghcr.io (REGISTRY=... TAG=...)
+make k8s-vps-apply # Deploy to the k3s server (REGISTRY=... TAG=... HOST=...)
+make install-deps  # Install the protoc plugins
 make generate      # Generate proto code
-make build        # Build project
-make run          # Run server
-make test        # Run tests
+make clean         # Delete the generated proto code
+make help          # List the targets
 ```
 
 ### gRPC Reflection

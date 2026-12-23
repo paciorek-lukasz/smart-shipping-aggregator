@@ -1,0 +1,48 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# The app on a local cluster (Docker Desktop's Kubernetes or any cluster that sees images built with
+# the local Docker), namespace "shipping". `make k8s-up` builds the images and applies this.
+namespace: shipping
+
+resources:
+  - namespace.yaml
+  - ../base
+
+# Locally built images are never in a registry; with a tag other than "latest" Kubernetes uses them as they are.
+images:
+  - name: api
+    newName: shipping/api
+    newTag: dev
+  - name: web
+    newName: shipping/web
+    newTag: dev
+
+# LOCAL ONLY: the placeholder settings of the demo (the carriers are mocked), the same as in
+# cmd/server/.env. A real environment creates this Secret by hand and never commits it.
+secretGenerator:
+  - name: shipping-config
+    options:
+      disableNameSuffixHash: true # the Deployment refers to the Secret by this exact name
+    literals:
+      - ENABLE_DHL=true
+      - DHL_BASE_URL=localhost
+      - DHL_API_KEY=apiKey
+      - ENABLE_DPD=true
+      - DPD_BASE_URL=localhost
+      - DPD_API_KEY=apiKey
+      - ENABLE_FEDEX=true
+      - FEDEX_BASE_URL=localhost
+      - FEDEX_API_KEY=apiKey
+      - ENABLE_GLS=true
+      - GLS_BASE_URL=localhost
+      - GLS_API_KEY=apiKey
+      - ENABLE_INPOST=true
+      - INPOST_BASE_URL=localhost
+      - INPOST_API_KEY=apiKey
+      - ENABLE_UPS=true
+      - UPS_BASE_URL=localhost
+      - UPS_API_KEY=apiKey
+      - AGGREGATOR_TIMEOUT=3s
+      - CB_THRESHOLD=5
+      - CB_COOLDOWN=10s
